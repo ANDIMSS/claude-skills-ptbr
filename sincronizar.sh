@@ -8,9 +8,10 @@ SRC="$HOME/.claude/skills"
 copiar() { rm -rf "$DEST/$1"; cp -r "$2" "$DEST/$1"; }
 copiar revisar-seguranca "$SRC/revisar-seguranca"
 copiar auditoria-111 "$SRC/auditoria-111"
+copiar llm-council "$SRC/llm-council"
 CTX=$(find "$SRC/synced" -maxdepth 2 -type d -name arquivos-de-contexto | head -1)
 [ -n "$CTX" ] && copiar arquivos-de-contexto "$CTX"
-find "$DEST" -name __pycache__ -prune -exec rm -rf {} +
+find "$DEST" -depth \( -name __pycache__ -o -name .git \) -exec rm -rf {} +
 
 # Bloqueia o push se achar algo pessoal
 PADRAO='uande|uanderson|batista|gmail|hotmail|[A-Za-z]:[/\]Users|(sk|pk|rk)_(live|test)_[A-Za-z0-9]{8}|sk-[A-Za-z0-9]{16}|ghp_[A-Za-z0-9]{20}|AKIA[A-Z0-9]{12}|eyJ[A-Za-z0-9_-]{20}|9[0-9]{4}-?[0-9]{4}|[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}'
