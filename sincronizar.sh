@@ -10,6 +10,7 @@ copiar revisar-seguranca "$SRC/revisar-seguranca"
 copiar auditoria-111 "$SRC/auditoria-111"
 copiar llm-council "$SRC/llm-council"
 for s in animate animate-expo animation-performance animation-vocabulary apple-design ask-emil ask-sonner break-ui choreograph emil-design-eng find-animation-opportunities gestures improve-animations learn-taste mobile-native pick-ui-library prototype remove-animations review-animations write-swift; do copiar "$s" "$SRC/$s"; done
+copiar transparencia-financeira "$SRC/transparencia-financeira"
 CTX=$(find "$SRC/synced" -maxdepth 2 -type d -name arquivos-de-contexto | head -1)
 [ -n "$CTX" ] && copiar arquivos-de-contexto "$CTX"
 find "$DEST" -depth \( -name __pycache__ -o -name .git \) -exec rm -rf {} +

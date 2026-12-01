@@ -1,0 +1,16 @@
+# Experiência visual e administração
+
+## Design adaptativo
+Inspecione design system, temas, logo, fontes, componentes de formulário, tokens, espaçamentos, breakpoints, modo escuro e impressão. Reutilize-os; não imponha estilo genérico, não redesenhe páginas não relacionadas. Mobile-first, contraste AA, teclado, leitor de tela, texto legível, valores alinhados, sinal negativo e descrição, não apenas cor. Sem animação que esconda valores; respeitar reduced motion. Não carregar bibliotecas pesadas só para recibo.
+
+## Consumidor
+No checkout, exibir composição e total cotado antes de confirmar, com descontos e financiador quando pertinente. No pedido e histórico, quadro visível “Detalhamento Financeiro do Pedido”: total efetivamente pago (se confirmado), parcela do estabelecimento/remetente quando houver, parcela do prestador incluindo gorjetas e adicionais, parcela bruta da plataforma, subsídio e líquido. Apresentar terceiros quando aplicável. Explicar valores pendentes ou não aplicáveis. Não esconder itens obrigatórios em accordion. Para pedidos sem pagamento, título de resumo/cotação, não comprovante pago.
+
+## Nota de entrega / recibo
+Logo e identidade existentes, número público do pedido, data/fuso, identificação comercial permitida, itens/quantidades, valores, método e estado de pagamento, quadro financeiro, estados de estorno. JSON autorizado e template/component responsivo; impressão A4 com margens e quebras adequadas, fundo legível, ocultar botões. Salvar PDF pelo navegador ou biblioteca existente quando realmente necessário; 58/80mm somente se PDV/fluxo térmico existir. Compartilhamento com consentimento e link protegido/expirável conforme arquitetura; sem URL pública previsível. Nota de entrega pode conter dados logísticos necessários apenas em visão autorizada; comprovante compartilhável minimiza PII. Rodapé neutro: “Demonstrativo financeiro. Não substitui documento fiscal quando exigido.” Citação da Portaria apenas em contexto aplicável e verificado, sem selo de conformidade.
+
+## Admin, lojista e prestador
+- Integrar menu financeiro e permissões existentes; não criar dashboard paralelo se já existe. Configurações futuras de regras, taxas autorizadas, origem de cupons e remuneração; prévia de impacto antes de salvar; auditoria de autor/data e vigência. Campos desconhecidos exigem configuração antes de emitir demonstrativo completo; jamais criar cobrança real automaticamente.
+- Indicadores: vendas brutas, total confirmado, estornos, descontos por financiador, destinação a lojistas/prestadores, plataforma bruta, subsídios, líquido, divergências, pendências e valores liquidados quando evidenciados. Não rotular receita como lucro. Filtros por período, unidade, loja, pedido, método/status; paginação, exportação CSV protegida contra formula injection, totais por moeda e estado. Não somar snapshots revisados mais de uma vez.
+- Prestador: próprios ganhos por pedido, base/adicionais/gorjeta, pendente/liquidado com evidência. Lojista: próprios pedidos e extratos. Superadmin: agregados autorizados e suporte auditado. Operador: apenas o que papel existente permite. Não ampliar acesso do cliente ou entregador ao ledger inteiro.
+- Divergência: aviso ao administrador autorizado, log sem PII, reprocessamento idempotente; preservar consulta ao pedido. Não corrigir valores automaticamente para fechar a conta.
