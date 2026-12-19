@@ -1,7 +1,7 @@
 {
   "name": "skills-ptbr",
-  "version": "1.1.0",
-  "description": "Revisão de segurança e auditoria dos 111 conceitos de engenharia, em português.",
+  "version": "1.2.0",
+  "description": "Revisão de segurança, auditoria dos 111 conceitos de engenharia e stacks de design, motion e SEO.",
   "author": { "name": "ANDIMSS" },
   "license": "MIT"
 }
